@@ -1,0 +1,31 @@
+# Ignore environment variables
+.env
+.env.*
+
+# Ignore WordPress uploaded files & generated content
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Ignore local database & volume data
+db_data/
+moodle_data/
+moodle_db/
+nginx_certs/
+nginx_vhosts/
+nginx_html/
+acme/
+
+# Ignore logs
+*.log
+logs/
+log/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore editor-specific files
+.vscode/
+.idea/
+*.swp

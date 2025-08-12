@@ -1,0 +1,28 @@
+# Ignore Git repo metadata
+.git
+.gitignore
+
+# Ignore environment files
+.env
+.env.*
+
+# Ignore local volumes and data directories
+db_data/
+moodle_data/
+moodle_db/
+nginx_certs/
+nginx_vhosts/
+nginx_html/
+acme/
+
+# Ignore logs
+*.log
+logs/
+log/
+
+# Ignore unnecessary files for image build
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

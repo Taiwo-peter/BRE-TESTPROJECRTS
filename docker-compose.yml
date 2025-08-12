@@ -1,0 +1,63 @@
+version: "3.8"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: bre_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_USER=${DB_USER}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - bre-net
+
+  wordpress:
+    image: wordpress:6.4-php8.1-apache
+    container_name: bre_wordpress
+    depends_on:
+      - db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - WORDPRESS_DB_HOST=db:3306
+      - WORDPRESS_DB_USER=${DB_USER}
+      - WORDPRESS_DB_PASSWORD=${DB_PASSWORD}
+      - WORDPRESS_DB_NAME=${DB_NAME}
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+    ports:
+      - "8080:80"
+    networks:
+      - bre-net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: bre_phpmyadmin
+    depends_on:
+      - db
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=${DB_USER}
+      - PMA_PASSWORD=${DB_PASSWORD}
+      # Optional: allow connecting to other DBs from the UI
+      - PMA_ARBITRARY=1
+    ports:
+      - "8082:80"
+    networks:
+      - bre-net
+
+volumes:
+  db_data:
+
+networks:
+  bre-net:
+    driver: bridge
